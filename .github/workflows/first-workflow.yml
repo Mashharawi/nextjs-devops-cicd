@@ -1,0 +1,38 @@
+
+name: My First Workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome Message
+        run: echo "Welcome to GitHub Actions"
+
+      - name: Display System Information
+        run: |
+          hostname
+          whoami
+          uname -a
+          cat /etc/os-release
+
+      - name: Check Installed Tools
+        run: |
+          git --version
+          node --version
+          npm --version
+          docker --version
+
+      - name: Display Working Directory
+        run: |
+          pwd
+          ls -la
