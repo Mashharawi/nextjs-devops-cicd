@@ -1,0 +1,39 @@
+
+name: Lab 2 - Variables and Jobs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: nextjs-devops-cicd
+  ENVIRONMENT: global
+
+jobs:
+  variables-demo:
+    runs-on: ubuntu-latest
+
+    env:
+      ENVIRONMENT: development
+
+    steps:
+      - name: Display Workflow and Job Variables
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $ENVIRONMENT"
+
+      - name: Display Step Variables
+        env:
+          ENVIRONMENT: production
+          MESSAGE: Hello from GitHub Actions
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $ENVIRONMENT"
+          echo "Message: $MESSAGE"
+
+      - name: Check Variable Scope Again
+        run: |
+          echo "Environment: $ENVIRONMENT"
+          echo "Message: ${MESSAGE:-Not Defined}"
