@@ -1,0 +1,31 @@
+
+name: Lab 2 - GitHub Actions Fundamentals
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Before Checkout
+        run: |
+          pwd
+          ls -la
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: After Checkout
+        run: |
+          pwd
+          ls -la
+          git status
+          git log -1 --oneline
+
+      - name: Display Application Information
+        run: cat package.json
