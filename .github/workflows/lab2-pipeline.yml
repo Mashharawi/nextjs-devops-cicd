@@ -22,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Simulate Testing
+      - name: Simulate Testing Failure
         run: |
           echo "Running application tests..."
-          sleep 10
-          echo "Tests passed successfully"
-
+          sleep 5
+          echo "ERROR: Application tests failed"
+          exit 1
   build:
     runs-on: ubuntu-latest
     needs: [lint, test]
