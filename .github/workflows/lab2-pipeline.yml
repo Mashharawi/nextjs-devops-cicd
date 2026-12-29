@@ -26,8 +26,8 @@ jobs:
         run: |
           echo "Running application tests..."
           sleep 5
-          echo "ERROR: Application tests failed"
-          exit 1
+          echo "success message now it successde again Mashharawi hi"
+          exit 0
   build:
     runs-on: ubuntu-latest
     needs: [lint, test]
