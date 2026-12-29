@@ -1,0 +1,34 @@
+
+name: Lab 2 - Job Isolation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  job-one:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create File
+        run: |
+          hostname
+          echo "Hello from Job One 29-12-2026" > report.txt
+          ls -la
+
+      - name: Read File in Same Job
+        run: cat report.txt
+
+  job-two:
+    runs-on: ubuntu-latest
+    needs: job-one
+
+    steps:
+      - name: Read File from Previous Job
+        run: |
+          hostname
+          ls -la
+          cat report.txt
+          echo "this is job tow mashharawi"
