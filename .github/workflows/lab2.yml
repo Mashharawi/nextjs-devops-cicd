@@ -16,6 +16,23 @@ jobs:
         run: |
           pwd
           ls -la
+      - name: Display GitHub Contexts
+        env:
+          REPOSITORY: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+          BRANCH: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUNNER_OS: ${{ runner.os }}
+        run: |
+          echo "Repository: $REPOSITORY"
+          echo "Actor: $ACTOR"
+          echo "Branch: $BRANCH"
+          echo "Commit: $COMMIT"
+          echo "Event: $EVENT"
+          echo "Run Number: $RUN_NUMBER"
+          echo "Runner OS: $RUNNER_OS"
 
       - name: Checkout Repository
         uses: actions/checkout@v4
